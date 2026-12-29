@@ -1,0 +1,17 @@
+{
+ "a01": {"must": [["fmla-guide#5","fmla-guide#9"]]},
+ "a02": {"must": [["fmla-guide#3","fmla-guide#4"]]},
+ "a03": {"must": [["fmla-guide#3","fmla-guide#5"]]},
+ "a04": {"must": [["fmla-guide#6"]]},
+ "a05": {"must": [["fmla-guide#10","fmla-guide#1"]]},
+ "a06": {"must": [["il-plawa-faq#7","il-plawa-faq#20","il-plawa-faq#22"]]},
+ "a07": {"must": [["chi-paid-leave-faq#7","chi-paid-leave-faq#9"]]},
+ "a08": {"must": [["chi-paid-leave-faq#3","chi-paid-leave-faq#17"]]},
+ "a09": {"must": [["il-plawa-faq#11","il-plawa-faq#10"]]},
+ "a10": {"must": [["chi-paid-leave-faq#3"]]},
+ "d01": {"must": [["il-plawa-faq#15","il-plawa-faq#18"], ["chi-paid-leave-faq#8","chi-paid-leave-faq#2"]]},
+ "d02": {"must": [["il-plawa-faq#7","il-plawa-faq#20"], ["chi-paid-leave-faq#7","chi-paid-leave-faq#9"]]},
+ "d03": {"must": [["fmla-guide#2","fmla-guide#3","fmla-guide#4"]]},
+ "d04": {"must": [["il-plawa-faq#21","il-plawa-faq#20"], ["chi-paid-leave-faq#2"]]},
+ "d05": {"must": [["il-plawa-faq#29"], ["fmla-guide#10"]]}
+}

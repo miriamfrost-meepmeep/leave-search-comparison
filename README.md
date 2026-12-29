@@ -1,0 +1,25 @@
+# Leave search comparison: keywords vs meaning
+
+Which search finds the right passage? This compares three ways to search the same 77 passages from my Leave Policy Assistant: the Chicago Paid Leave FAQ, the Illinois Paid Leave for All Workers Act FAQ and the DOL FMLA guide.
+
+- **bm25:** keyword search, what the assistant uses today.
+- **embed:** meaning search with a small free model (BAAI/bge-small-en-v1.5).
+- **hybrid:** both lists merged by rank.
+
+No AI answers are generated, so there's no API key and no cost. This tests search only: did the right passage land in the top 6 that the assistant reads?
+
+## Run it
+
+1. `pip install -r requirements.txt`
+2. `python eval_search.py`
+
+The first run downloads the embedding model (about 70 MB).
+
+## How it's scored
+
+`gold.json` lists the passages that hold each answer, for the 15 questions the sources can answer. A "depends" question needs a passage from each law it depends on. The 5 questions the sources can't answer have no right passage, so they're not in this test.
+
+## BM25 result
+
+- Right passage in the top 6 for 10 of 15 questions.
+- The Chicago "two weeks ago" question: the answer passage ranks 22nd, the same as in the original project.
