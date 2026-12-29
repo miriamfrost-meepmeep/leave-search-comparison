@@ -3,6 +3,7 @@
 bm25       keyword search (what the Leave Policy Assistant uses today)
 embed      meaning search with a small free model (BAAI/bge-small-en-v1.5)
 hybrid     both lists merged by rank (reciprocal rank fusion)
+*_bal      same, but the top 6 always holds 2 passages from each of the 3 laws
 """
 import json
 from pathlib import Path
@@ -55,4 +56,17 @@ def hybrid(question, k=60):
     return sorted(score, key=score.get, reverse=True)
 
 
-METHODS = {"bm25": bm25, "embed": embed, "hybrid": hybrid}
+def balanced(fn, per_source=2):
+    """Your rule from the original project: the top 2 passages from each law first, then the rest."""
+    def run(question):
+        order = fn(question)
+        picked = []
+        for src in dict.fromkeys(c["source_id"] for c in CHUNKS):
+            picked += [i for i in order if CHUNKS[i]["source_id"] == src][:per_source]
+        picked.sort(key=order.index)
+        return picked + [i for i in order if i not in picked]
+    return run
+
+
+METHODS = {"bm25": bm25, "embed": embed, "hybrid": hybrid,
+           "bm25_bal": balanced(bm25), "embed_bal": balanced(embed), "hybrid_bal": balanced(hybrid)}
